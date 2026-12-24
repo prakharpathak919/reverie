@@ -76,6 +76,7 @@ export function AuthPage() {
 
     const timer = setTimeout(async () => {
       setUsernameStatus('checking');
+      if (!supabase) return;
       const { data } = await supabase
         .from('profiles')
         .select('id')
